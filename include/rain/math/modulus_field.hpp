@@ -501,8 +501,11 @@ namespace Rain::Math {
 			} else if (exponent == 1) {
 				return build(*this);
 			}
-			auto half{this->power(exponent / 2)};
-			if (exponent % 2 == 0) {
+			// Use bitwise ops here, because with some custom ints
+			// (e.g. BIFU), naive division & mod will not get
+			// optimized away.
+			auto half{this->power(exponent >> 1)};
+			if ((exponent & 1) == 0) {
 				return half * half;
 			} else {
 				return half * half * *this;
