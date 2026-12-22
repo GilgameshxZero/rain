@@ -55,7 +55,8 @@ namespace Rain::Networking::Smtp {
 				DataIStreamBuf const &) = delete;
 
 			protected:
-			// Re-fill the buffer from the source until \r\n.\r\n.
+			// Re-fill the buffer from the source until and
+			// including \r\n.\r\n.
 			virtual int_type underflow() noexcept override {
 				// Only refill buffer if it has been exhausted.
 				if (this->gptr() == this->egptr()) {
@@ -272,6 +273,10 @@ namespace Rain::Networking::Smtp {
 
 		// Subclasses override this to return a
 		// ResponseMessageSpec in response to a data istream.
+		//
+		// Default behavior records the entire body, un-stuffed,
+		// to disk, and parses the headers in memory. Returns a
+		// Data object containing this.
 		virtual ResponseAction onDataStream(
 			std::istream &stream) {
 			// Ignore all the data, then reject it.
